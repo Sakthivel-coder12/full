@@ -1,0 +1,36 @@
+<!-- views/booking-form.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        label { display: block; margin-top: 10px; }
+        input, select { margin-bottom: 15px; padding: 8px; }
+        button { padding: 10px 15px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Online Ticket Booking</h1>
+    <form action="/book" method="POST">
+        <label for="eventName">Event Name:</label>
+        <select id="eventName" name="eventName" required>
+            <option value="">--Select an Event--</option>
+            <option value="Concert">Concert (₹1200)</option>
+            <option value="Workshop">Workshop (₹800)</option>
+            <option value="Seminar">Seminar (₹500)</option>
+            <option value="Play">Play (₹700)</option>
+        </select>
+
+        <label for="date">Event Date:</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="numTickets">Number of Tickets:</label>
+        <input type="number" id="numTickets" name="numTickets" min="1" required>
+
+        <button type="submit">Book Tickets</button>
+    </form>
+</body>
+</html>
